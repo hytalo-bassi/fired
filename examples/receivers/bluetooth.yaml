@@ -1,0 +1,19 @@
+name: bluetooth
+description: "Notify when the Bluetooth adapter is powered on or off"
+on:
+  source: bluetooth
+  event: bluetooth-power-changed
+when:
+  all:
+    - field: event.powered
+      operator: exists
+trigger: each_event
+run:
+  command: /usr/bin/notify-send
+  args:
+    - "Bluetooth"
+    - "Powered: {{ event.powered }}"
+  timeout_ms: 5000
+execution:
+  policy: serial
+  queue_limit: 4

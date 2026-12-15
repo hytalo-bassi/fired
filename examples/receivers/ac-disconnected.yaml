@@ -1,0 +1,23 @@
+name: ac-disconnected
+description: "Notify when AC power is disconnected, including battery percentage"
+on:
+  source: upower
+  event: display-state-changed
+  object_type: display-device
+when:
+  all:
+    - field: state.system_on_battery
+      operator: equals
+      value: true
+trigger: becomes_true
+include_initial: true
+include_resync: true
+run:
+  command: /usr/bin/notify-send
+  args:
+    - "AC disconnected"
+    - "On battery at {{ state.Percentage | fixed(0) }}%"
+  timeout_ms: 5000
+execution:
+  policy: serial
+  queue_limit: 4

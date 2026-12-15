@@ -1,0 +1,11 @@
+daemon:
+  execution:
+    max_concurrent: 8
+    queue_per_receiver: 16
+    default_timeout_ms: 10000
+  state:
+    max_objects_total: 32
+    max_objects_per_beacon: 16
+    max_fields_per_object: 8
+  logging:
+    level: info

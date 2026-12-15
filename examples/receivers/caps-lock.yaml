@@ -1,0 +1,19 @@
+name: caps-lock
+description: "Notify when Caps Lock is turned on or off"
+on:
+  source: caps-lock
+  event: caps-lock-changed
+when:
+  all:
+    - field: event.on
+      operator: exists
+trigger: each_event
+run:
+  command: /usr/bin/notify-send
+  args:
+    - "Caps Lock"
+    - "On: {{ event.on }}"
+  timeout_ms: 5000
+execution:
+  policy: serial
+  queue_limit: 4

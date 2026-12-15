@@ -1,0 +1,14 @@
+name: bluetooth
+type: process
+description: "BlueZ adapter powered state published by a polling producer"
+producer:
+  command: /usr/bin/python3
+  args:
+    - "-u"
+    - "producers/bluetooth_state.py"
+  readiness_timeout_ms: 5000
+events:
+  bluetooth-power-changed:
+    kind: change
+    fields:
+      powered: bool

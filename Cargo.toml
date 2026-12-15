@@ -1,0 +1,53 @@
+[package]
+name = "fired"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "A lightweight Linux event-to-action dispatcher"
+license = "MIT OR Apache-2.0"
+repository = "https://example.invalid/fired"
+readme = "README.md"
+default-run = "fired"
+
+[lib]
+name = "fired"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fired"
+path = "src/bin/fired.rs"
+
+[[bin]]
+name = "firedctl"
+path = "src/bin/firedctl.rs"
+
+[dependencies]
+blake3 = "1.8"
+clap = { version = "4.6", features = ["derive"] }
+futures-util = "0.3"
+libc = "0.2"
+nix = { version = "0.30", features = ["fs", "signal", "user"] }
+regex = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+thiserror = "2.0"
+tokio = { version = "1.48", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+zbus = { version = "6.5", features = ["tokio"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "warn"

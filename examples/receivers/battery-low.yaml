@@ -1,0 +1,26 @@
+name: battery-low
+description: "Notify when discharging battery percentage drops below 20%"
+on:
+  source: upower
+  event: display-state-changed
+  object_type: display-device
+when:
+  all:
+    - field: state.Percentage
+      operator: less_than
+      value: 20
+    - field: state.State
+      operator: equals
+      value: discharging
+trigger: becomes_true
+include_initial: true
+include_resync: true
+run:
+  command: /usr/bin/notify-send
+  args:
+    - "Battery low"
+    - "{{ state.Percentage | fixed(0) }}% remaining"
+  timeout_ms: 5000
+execution:
+  policy: serial
+  queue_limit: 4

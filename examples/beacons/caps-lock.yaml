@@ -1,0 +1,14 @@
+name: caps-lock
+type: process
+description: "Caps Lock LED state published by a polling producer"
+producer:
+  command: /usr/bin/python3
+  args:
+    - "-u"
+    - "producers/caps_lock_state.py"
+  readiness_timeout_ms: 5000
+events:
+  caps-lock-changed:
+    kind: change
+    fields:
+      on: bool
